@@ -70,6 +70,18 @@
       background-position: right 1rem center;
       background-size: 1.05rem;
     }
+    .isuzu-select optgroup {
+      font-family: 'Kanit', sans-serif;
+      font-weight: 600;
+      color: #0B2241;
+      background-color: #F2F5F9;
+    }
+    .isuzu-select option {
+      font-family: 'Prompt', sans-serif;
+      font-weight: 400;
+      color: #1A1A1A;
+      background-color: #FFFFFF;
+    }
 
     /* Time slot button states */
     .time-radio:checked + .time-btn {
@@ -258,17 +270,27 @@
               class="isuzu-select w-full h-12 pl-4 pr-11 rounded-[2px] border border-isuzu-line bg-isuzu-field text-[15px] text-isuzu-ink focus:bg-white focus:outline-none focus:border-isuzu-navy transition"
             >
               <option value="" disabled selected>กรุณาเลือกรุ่นรถอีซูซุที่สนใจ</option>
-              <option value="สปาร์ค ขับเคลื่อน 2 ล้อ">สปาร์ค ขับเคลื่อน 2 ล้อ</option>
-              <option value="สปาร์ค ขับเคลื่อน 4 ล้อ">สปาร์ค ขับเคลื่อน 4 ล้อ</option>
-              <option value="ปิกอัพ 2 ประตู รุ่นความสูงมาตรฐาน">ปิกอัพ 2 ประตู รุ่นความสูงมาตรฐาน</option>
-              <option value="ปิกอัพ 4 ประตู รุ่นความสูงมาตรฐาน">ปิกอัพ 4 ประตู รุ่นความสูงมาตรฐาน</option>
-              <option value="ปิกอัพ 2 ประตู รุ่นยกสูง">ปิกอัพ 2 ประตู รุ่นยกสูง</option>
-              <option value="ปิกอัพ 4 ประตู รุ่นยกสูง">ปิกอัพ 4 ประตู รุ่นยกสูง</option>
-              <option value="ปิกอัพ 4 ประตู รุ่นยกสูง Biturbo">ปิกอัพ 4 ประตู รุ่นยกสูง Biturbo</option>
-              <option value="วีครอส 2 ประตู">วีครอส 2 ประตู</option>
-              <option value="วีครอส 4 ประตู">วีครอส 4 ประตู</option>
-              <option value="มิวเอ็กซ์ เกรด RS หรือ Ultimate">มิวเอ็กซ์ เกรด RS หรือ Ultimate</option>
-              <option value="มิวเอ็กซ์ เกรด Elegant หรือ Active">มิวเอ็กซ์ เกรด Elegant หรือ Active</option>
+              <optgroup label="── อีซูซุ ดีแมคซ์ สปาร์ค (Spark)">
+                <option value="สปาร์ค ขับเคลื่อน 2 ล้อ">สปาร์ค ขับเคลื่อน 2 ล้อ</option>
+                <option value="สปาร์ค ขับเคลื่อน 4 ล้อ">สปาร์ค ขับเคลื่อน 4 ล้อ</option>
+              </optgroup>
+              <optgroup label="── ปิกอัพ รุ่นความสูงมาตรฐาน (Spacecab / Cab 4)">
+                <option value="ปิกอัพ 2 ประตู รุ่นความสูงมาตรฐาน">ปิกอัพ 2 ประตู รุ่นความสูงมาตรฐาน</option>
+                <option value="ปิกอัพ 4 ประตู รุ่นความสูงมาตรฐาน">ปิกอัพ 4 ประตู รุ่นความสูงมาตรฐาน</option>
+              </optgroup>
+              <optgroup label="── ปิกอัพ รุ่นยกสูง (Hi-Lander)">
+                <option value="ปิกอัพ 2 ประตู รุ่นยกสูง">ปิกอัพ 2 ประตู รุ่นยกสูง</option>
+                <option value="ปิกอัพ 4 ประตู รุ่นยกสูง">ปิกอัพ 4 ประตู รุ่นยกสูง</option>
+                <option value="ปิกอัพ 4 ประตู รุ่นยกสูง Biturbo">ปิกอัพ 4 ประตู รุ่นยกสูง Biturbo</option>
+              </optgroup>
+              <optgroup label="── อีซูซุ วี-ครอส 4x4 (V-Cross)">
+                <option value="วีครอส 2 ประตู">วีครอส 2 ประตู</option>
+                <option value="วีครอส 4 ประตู">วีครอส 4 ประตู</option>
+              </optgroup>
+              <optgroup label="── อีซูซุ มิว-เอ็กซ์ (MU-X)">
+                <option value="มิวเอ็กซ์ เกรด RS หรือ Ultimate">มิวเอ็กซ์ เกรด RS หรือ Ultimate</option>
+                <option value="มิวเอ็กซ์ เกรด Elegant หรือ Active">มิวเอ็กซ์ เกรด Elegant หรือ Active</option>
+              </optgroup>
             </select>
             <p id="carModelError" class="hidden mt-1.5 text-xs text-isuzu-red"></p>
           </div>
