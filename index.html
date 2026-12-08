@@ -269,10 +269,69 @@
       class="hidden xl:block absolute inset-0 bg-gradient-to-b from-[#0B1626]/40 via-transparent to-[#0B1626]/60 pointer-events-none">
     </div>
 
-    <!-- Main Uncropped 16:9 Key Visual -->
-    <div class="relative max-w-6xl mx-auto">
-      <img src="assets/hero-banner.jpg" alt="NEW ISUZU D-MAX พลังใหม่! ไบเทอร์โบ แรง...หยุดโลก 2.2 Ddi MAXFORCE Biturbo อีซูซุตั้งเซียฮวด"
-        class="w-full h-auto block object-contain" />
+    <!-- Main Uncropped 16:9 Key Visual & Interactive Cinema Video -->
+    <div class="relative max-w-6xl mx-auto aspect-video bg-[#0B111A]">
+      <!-- Top-Right Frosted Mode Switcher -->
+      <div
+        class="absolute top-2.5 right-2.5 sm:top-4 sm:right-4 z-20 inline-flex items-center p-1 rounded-full bg-black/55 backdrop-blur-md border border-white/15 shadow-lg">
+        <button type="button" id="heroTabBanner"
+          class="px-3 py-1 rounded-full text-[11px] sm:text-xs font-medium bg-white text-isuzu-navy shadow transition">
+          ภาพแคมเปญ
+        </button>
+        <button type="button" id="heroTabVideo"
+          class="px-3 py-1 rounded-full text-[11px] sm:text-xs font-medium text-white/85 hover:text-white inline-flex items-center gap-1.5 transition">
+          <span class="w-1.5 h-1.5 rounded-full bg-isuzu-red animate-pulse"></span>
+          <span>วิดีโอ 15 วิ</span>
+        </button>
+      </div>
+
+      <!-- Layer 1: Campaign Banner + Live Mini-Video Card -->
+      <div id="heroBannerView" class="relative w-full h-full">
+        <img src="assets/hero-banner.jpg"
+          alt="NEW ISUZU D-MAX พลังใหม่! ไบเทอร์โบ แรง...หยุดโลก 2.2 Ddi MAXFORCE Biturbo อีซูซุตั้งเซียฮวด"
+          class="w-full h-full block object-cover" />
+
+        <!-- Desktop/Tablet: Live Auto-Playing Mini Video Preview Card (bottom-right) -->
+        <button type="button" id="heroMiniVideoBtn" aria-label="เปิดชมวิดีโอ 2.2 BITURBO เต็มจอ"
+          class="hidden sm:block group absolute bottom-4 right-4 md:bottom-5 md:right-5 z-20 w-44 md:w-56 aspect-video rounded-md overflow-hidden border border-white/30 bg-black shadow-[0_12px_32px_rgba(0,0,0,0.65)] hover:border-isuzu-red hover:scale-[1.03] transition duration-300 text-left focus:outline-none">
+          <video id="heroMiniVideo" src="assets/hero-isuzu-video.mp4" poster="assets/hero-banner.jpg" autoplay muted loop
+            playsinline preload="metadata" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition"></video>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+
+          <!-- Center Play Ring -->
+          <div class="absolute inset-0 flex items-center justify-center">
+            <span
+              class="w-10 h-10 md:w-11 md:h-11 rounded-full bg-isuzu-red/90 group-hover:bg-isuzu-red text-white flex items-center justify-center shadow-lg ring-4 ring-white/20 group-hover:scale-110 transition">
+              <svg class="w-4 h-4 md:w-5 md:h-5 translate-x-[1px]" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </span>
+          </div>
+
+          <!-- Bottom Caption -->
+          <div class="absolute inset-x-0 bottom-0 px-2.5 py-1.5 flex items-center justify-between gap-2">
+            <span class="text-[10px] md:text-[11px] font-medium text-white truncate">ชมวิดีโอเต็มจอ</span>
+            <span class="px-1.5 py-0.5 rounded-[2px] bg-black/65 text-white/90 text-[9px] tabular-nums shrink-0">0:15</span>
+          </div>
+        </button>
+
+        <!-- Mobile: Sleek Frosted Play Pill (keeps banner 100% unobstructed) -->
+        <button type="button" id="heroMobileVideoBtn" aria-label="เปิดชมวิดีโอ 2.2 BITURBO"
+          class="sm:hidden absolute bottom-2.5 right-2.5 z-20 inline-flex items-center gap-2 pl-2 pr-3 py-1.5 rounded-full bg-black/70 backdrop-blur-md border border-white/25 text-white shadow-lg active:scale-95 transition">
+          <span class="w-6 h-6 rounded-full bg-isuzu-red flex items-center justify-center shrink-0">
+            <svg class="w-3 h-3 translate-x-[0.5px]" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+          </span>
+          <span class="text-[11px] font-medium">ชมวิดีโอ 0:15</span>
+        </button>
+      </div>
+
+      <!-- Layer 2: Full 16:9 Cinema Video Player -->
+      <div id="heroVideoView" class="hidden relative w-full h-full bg-black">
+        <video id="heroMainVideo" src="assets/hero-isuzu-video.mp4" poster="assets/hero-banner.jpg" controls playsinline
+          preload="metadata" class="w-full h-full object-contain bg-black"></video>
+      </div>
     </div>
 
     <!-- Sharp Isuzu Red Baseline -->
@@ -1397,6 +1456,49 @@
     });
 
     updateSubmitState();
+
+    // Hero Banner <-> Cinema Video Switcher
+    const heroTabBanner = document.getElementById('heroTabBanner');
+    const heroTabVideo = document.getElementById('heroTabVideo');
+    const heroBannerView = document.getElementById('heroBannerView');
+    const heroVideoView = document.getElementById('heroVideoView');
+    const heroMiniVideo = document.getElementById('heroMiniVideo');
+    const heroMainVideo = document.getElementById('heroMainVideo');
+    const heroMiniVideoBtn = document.getElementById('heroMiniVideoBtn');
+    const heroMobileVideoBtn = document.getElementById('heroMobileVideoBtn');
+
+    function setHeroMode(mode) {
+      const isVideo = mode === 'video';
+      heroBannerView.classList.toggle('hidden', isVideo);
+      heroVideoView.classList.toggle('hidden', !isVideo);
+
+      heroTabBanner.classList.toggle('bg-white', !isVideo);
+      heroTabBanner.classList.toggle('text-isuzu-navy', !isVideo);
+      heroTabBanner.classList.toggle('shadow', !isVideo);
+      heroTabBanner.classList.toggle('text-white/85', isVideo);
+
+      heroTabVideo.classList.toggle('bg-isuzu-red', isVideo);
+      heroTabVideo.classList.toggle('text-white', isVideo);
+      heroTabVideo.classList.toggle('shadow', isVideo);
+      heroTabVideo.classList.toggle('text-white/85', !isVideo);
+
+      if (isVideo) {
+        if (heroMiniVideo) heroMiniVideo.pause();
+        if (heroMainVideo) {
+          heroMainVideo.currentTime = 0;
+          heroMainVideo.muted = false;
+          heroMainVideo.play().catch(() => {});
+        }
+      } else {
+        if (heroMainVideo) heroMainVideo.pause();
+        if (heroMiniVideo) heroMiniVideo.play().catch(() => {});
+      }
+    }
+
+    if (heroTabBanner) heroTabBanner.addEventListener('click', () => setHeroMode('banner'));
+    if (heroTabVideo) heroTabVideo.addEventListener('click', () => setHeroMode('video'));
+    if (heroMiniVideoBtn) heroMiniVideoBtn.addEventListener('click', () => setHeroMode('video'));
+    if (heroMobileVideoBtn) heroMobileVideoBtn.addEventListener('click', () => setHeroMode('video'));
   </script>
 </body>
 
