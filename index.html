@@ -72,28 +72,31 @@
       }
     }
 
-    /* Clean native-feel select arrow */
-    .isuzu-select {
-      appearance: none;
-      -webkit-appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%230B2241' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 1rem center;
-      background-size: 1.05rem;
+    /* Hide horizontal scrollbar on category pills */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
     }
 
-    .isuzu-select optgroup {
-      font-family: 'Kanit', sans-serif;
-      font-weight: 600;
-      color: #0B2241;
-      background-color: #F2F5F9;
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
 
-    .isuzu-select option {
-      font-family: 'Prompt', sans-serif;
-      font-weight: 400;
-      color: #1A1A1A;
-      background-color: #FFFFFF;
+    /* Bottom sheet slide-up animation on mobile */
+    @keyframes sheetSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .sheet-panel {
+      animation: sheetSlideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     /* Time slot button states */
@@ -264,34 +267,24 @@
 
           <!-- 3. รุ่นรถที่สนใจ -->
           <div>
-            <label for="carModel" class="block text-sm font-medium text-isuzu-ink mb-2">
+            <label for="carModelTrigger" class="block text-sm font-medium text-isuzu-ink mb-2">
               รุ่นรถที่สนใจ <span class="text-isuzu-red">*</span>
             </label>
-            <select id="carModel" name="carModel" required
-              class="isuzu-select w-full h-12 pl-4 pr-11 rounded-[2px] border border-isuzu-line bg-isuzu-field text-[15px] text-isuzu-ink focus:bg-white focus:outline-none focus:border-isuzu-navy transition">
-              <option value="" disabled selected>กรุณาเลือกรุ่นรถอีซูซุที่สนใจ</option>
-              <optgroup label="── อีซูซุ ดีแมคซ์ สปาร์ค (Spark)">
-                <option value="สปาร์ค ขับเคลื่อน 2 ล้อ">สปาร์ค ขับเคลื่อน 2 ล้อ</option>
-                <option value="สปาร์ค ขับเคลื่อน 4 ล้อ">สปาร์ค ขับเคลื่อน 4 ล้อ</option>
-              </optgroup>
-              <optgroup label="── ปิกอัพ รุ่นความสูงมาตรฐาน (Spacecab / Cab 4)">
-                <option value="ปิกอัพ 2 ประตู รุ่นความสูงมาตรฐาน">ปิกอัพ 2 ประตู รุ่นความสูงมาตรฐาน</option>
-                <option value="ปิกอัพ 4 ประตู รุ่นความสูงมาตรฐาน">ปิกอัพ 4 ประตู รุ่นความสูงมาตรฐาน</option>
-              </optgroup>
-              <optgroup label="── ปิกอัพ รุ่นยกสูง (Hi-Lander)">
-                <option value="ปิกอัพ 2 ประตู รุ่นยกสูง">ปิกอัพ 2 ประตู รุ่นยกสูง</option>
-                <option value="ปิกอัพ 4 ประตู รุ่นยกสูง">ปิกอัพ 4 ประตู รุ่นยกสูง</option>
-                <option value="ปิกอัพ 4 ประตู รุ่นยกสูง Biturbo">ปิกอัพ 4 ประตู รุ่นยกสูง Biturbo</option>
-              </optgroup>
-              <optgroup label="── อีซูซุ วี-ครอส 4x4 (V-Cross)">
-                <option value="วีครอส 2 ประตู">วีครอส 2 ประตู</option>
-                <option value="วีครอส 4 ประตู">วีครอส 4 ประตู</option>
-              </optgroup>
-              <optgroup label="── อีซูซุ มิว-เอ็กซ์ (MU-X)">
-                <option value="มิวเอ็กซ์ เกรด RS หรือ Ultimate">มิวเอ็กซ์ เกรด RS หรือ Ultimate</option>
-                <option value="มิวเอ็กซ์ เกรด Elegant หรือ Active">มิวเอ็กซ์ เกรด Elegant หรือ Active</option>
-              </optgroup>
-            </select>
+            <input type="hidden" id="carModel" name="carModel" value="" />
+            <button type="button" id="carModelTrigger" aria-haspopup="dialog" aria-expanded="false"
+              class="w-full min-h-[48px] px-4 py-2.5 rounded-[2px] border border-isuzu-line bg-isuzu-field hover:border-isuzu-navy/60 focus:bg-white focus:outline-none focus:border-isuzu-navy transition flex items-center justify-between gap-3 text-left">
+              <span class="flex items-center gap-2 min-w-0">
+                <span id="carModelCategoryBadge"
+                  class="hidden shrink-0 px-2 py-0.5 rounded-[2px] bg-isuzu-navy/10 text-isuzu-navy text-[11px] font-medium"></span>
+                <span id="carModelDisplay" class="text-[15px] text-neutral-400 truncate">
+                  กรุณาเลือกรุ่นรถอีซูซุที่สนใจ
+                </span>
+              </span>
+              <svg class="w-4 h-4 text-isuzu-navy shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
             <p id="carModelError" class="hidden mt-1.5 text-xs text-isuzu-red"></p>
           </div>
 
@@ -510,6 +503,208 @@
     </div>
   </div>
 
+  <!-- Car Model Picker Modal / Bottom Sheet -->
+  <div id="carModelModal" role="dialog" aria-modal="true" aria-labelledby="carModelModalTitle"
+    class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-[2px] flex items-end sm:items-center justify-center sm:p-4">
+    <div
+      class="sheet-panel w-full sm:max-w-lg bg-white rounded-t-2xl sm:rounded-[4px] border-t sm:border border-isuzu-line shadow-2xl flex flex-col max-h-[85vh] overflow-hidden">
+      <!-- Header -->
+      <div class="bg-isuzu-navy text-white px-5 py-4 flex items-center justify-between gap-3 shrink-0">
+        <div>
+          <h3 id="carModelModalTitle" class="font-display font-semibold text-lg leading-tight">
+            เลือกรุ่นรถอีซูซุที่สนใจ
+          </h3>
+          <p class="text-xs text-white/70 mt-0.5">แบ่งตามหมวดหมู่เพื่อให้เลือกได้ง่ายขึ้น</p>
+        </div>
+        <button type="button" id="closeCarModelBtn" aria-label="ปิดหน้าต่าง"
+          class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition shrink-0">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="bg-white border-b border-isuzu-line px-4 py-3 shrink-0">
+        <div id="carModelTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+          <button type="button" data-filter="all"
+            class="car-tab shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border bg-isuzu-red text-white border-isuzu-red transition">
+            ทั้งหมด
+          </button>
+          <button type="button" data-filter="spark"
+            class="car-tab shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border bg-white text-isuzu-ink border-isuzu-line hover:border-isuzu-navy transition">
+            สปาร์ค
+          </button>
+          <button type="button" data-filter="standard"
+            class="car-tab shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border bg-white text-isuzu-ink border-isuzu-line hover:border-isuzu-navy transition">
+            รุ่นมาตรฐาน
+          </button>
+          <button type="button" data-filter="hilander"
+            class="car-tab shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border bg-white text-isuzu-ink border-isuzu-line hover:border-isuzu-navy transition">
+            รุ่นยกสูง
+          </button>
+          <button type="button" data-filter="vcross"
+            class="car-tab shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border bg-white text-isuzu-ink border-isuzu-line hover:border-isuzu-navy transition">
+            วี-ครอส
+          </button>
+          <button type="button" data-filter="mux"
+            class="car-tab shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border bg-white text-isuzu-ink border-isuzu-line hover:border-isuzu-navy transition">
+            มิว-เอ็กซ์
+          </button>
+        </div>
+      </div>
+
+      <!-- Scrollable Model List -->
+      <div class="overflow-y-auto p-4 space-y-4 bg-[#F7F8FA]">
+        <!-- Group 1: Spark -->
+        <section class="car-group" data-group="spark">
+          <div class="flex items-center gap-2 mb-2 px-0.5">
+            <span class="w-1 h-4 rounded-full bg-isuzu-red"></span>
+            <h4 class="font-display font-semibold text-sm text-isuzu-navy">สปาร์ค</h4>
+            <span class="text-[11px] text-isuzu-muted">ISUZU D-MAX Spark</span>
+          </div>
+          <div class="bg-white rounded-[4px] border border-isuzu-line divide-y divide-isuzu-line overflow-hidden">
+            <button type="button" class="car-option w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-isuzu-ice/70 transition"
+              data-value="สปาร์ค ขับเคลื่อน 2 ล้อ" data-category="สปาร์ค">
+              <div class="min-w-0">
+                <p class="text-[15px] font-medium text-isuzu-ink leading-snug">สปาร์ค ขับเคลื่อน 2 ล้อ</p>
+                <span class="inline-block mt-1 px-2 py-0.5 rounded-[2px] bg-isuzu-ice text-isuzu-navy text-[11px] font-medium">4x2 ตอนเดียว</span>
+              </div>
+              <span class="car-check w-5 h-5 rounded-full border-2 border-neutral-300 flex items-center justify-center shrink-0 transition"></span>
+            </button>
+            <button type="button" class="car-option w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-isuzu-ice/70 transition"
+              data-value="สปาร์ค ขับเคลื่อน 4 ล้อ" data-category="สปาร์ค">
+              <div class="min-w-0">
+                <p class="text-[15px] font-medium text-isuzu-ink leading-snug">สปาร์ค ขับเคลื่อน 4 ล้อ</p>
+                <span class="inline-block mt-1 px-2 py-0.5 rounded-[2px] bg-isuzu-navy/10 text-isuzu-navy text-[11px] font-medium">4x4 ตอนเดียว</span>
+              </div>
+              <span class="car-check w-5 h-5 rounded-full border-2 border-neutral-300 flex items-center justify-center shrink-0 transition"></span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Group 2: Standard Height -->
+        <section class="car-group" data-group="standard">
+          <div class="flex items-center gap-2 mb-2 px-0.5">
+            <span class="w-1 h-4 rounded-full bg-isuzu-red"></span>
+            <h4 class="font-display font-semibold text-sm text-isuzu-navy">ปิกอัพ รุ่นความสูงมาตรฐาน</h4>
+            <span class="text-[11px] text-isuzu-muted">Spacecab / Cab 4</span>
+          </div>
+          <div class="bg-white rounded-[4px] border border-isuzu-line divide-y divide-isuzu-line overflow-hidden">
+            <button type="button" class="car-option w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-isuzu-ice/70 transition"
+              data-value="ปิกอัพ 2 ประตู รุ่นความสูงมาตรฐาน" data-category="รุ่นมาตรฐาน">
+              <div class="min-w-0">
+                <p class="text-[15px] font-medium text-isuzu-ink leading-snug">ปิกอัพ 2 ประตู</p>
+                <span class="text-xs text-isuzu-muted">รุ่นความสูงมาตรฐาน (Spacecab)</span>
+              </div>
+              <span class="car-check w-5 h-5 rounded-full border-2 border-neutral-300 flex items-center justify-center shrink-0 transition"></span>
+            </button>
+            <button type="button" class="car-option w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-isuzu-ice/70 transition"
+              data-value="ปิกอัพ 4 ประตู รุ่นความสูงมาตรฐาน" data-category="รุ่นมาตรฐาน">
+              <div class="min-w-0">
+                <p class="text-[15px] font-medium text-isuzu-ink leading-snug">ปิกอัพ 4 ประตู</p>
+                <span class="text-xs text-isuzu-muted">รุ่นความสูงมาตรฐาน (Cab 4)</span>
+              </div>
+              <span class="car-check w-5 h-5 rounded-full border-2 border-neutral-300 flex items-center justify-center shrink-0 transition"></span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Group 3: Hi-Lander -->
+        <section class="car-group" data-group="hilander">
+          <div class="flex items-center gap-2 mb-2 px-0.5">
+            <span class="w-1 h-4 rounded-full bg-isuzu-red"></span>
+            <h4 class="font-display font-semibold text-sm text-isuzu-navy">ปิกอัพ รุ่นยกสูง</h4>
+            <span class="text-[11px] text-isuzu-muted">Hi-Lander</span>
+          </div>
+          <div class="bg-white rounded-[4px] border border-isuzu-line divide-y divide-isuzu-line overflow-hidden">
+            <button type="button" class="car-option w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-isuzu-ice/70 transition"
+              data-value="ปิกอัพ 2 ประตู รุ่นยกสูง" data-category="รุ่นยกสูง">
+              <div class="min-w-0">
+                <p class="text-[15px] font-medium text-isuzu-ink leading-snug">ปิกอัพ 2 ประตู รุ่นยกสูง</p>
+                <span class="text-xs text-isuzu-muted">Hi-Lander 2 ประตู</span>
+              </div>
+              <span class="car-check w-5 h-5 rounded-full border-2 border-neutral-300 flex items-center justify-center shrink-0 transition"></span>
+            </button>
+            <button type="button" class="car-option w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-isuzu-ice/70 transition"
+              data-value="ปิกอัพ 4 ประตู รุ่นยกสูง" data-category="รุ่นยกสูง">
+              <div class="min-w-0">
+                <p class="text-[15px] font-medium text-isuzu-ink leading-snug">ปิกอัพ 4 ประตู รุ่นยกสูง</p>
+                <span class="text-xs text-isuzu-muted">Hi-Lander 4 ประตู</span>
+              </div>
+              <span class="car-check w-5 h-5 rounded-full border-2 border-neutral-300 flex items-center justify-center shrink-0 transition"></span>
+            </button>
+            <button type="button" class="car-option w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-isuzu-ice/70 transition"
+              data-value="ปิกอัพ 4 ประตู รุ่นยกสูง Biturbo" data-category="รุ่นยกสูง">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <p class="text-[15px] font-medium text-isuzu-ink leading-snug">ปิกอัพ 4 ประตู รุ่นยกสูง</p>
+                  <span class="px-2 py-0.5 rounded-[2px] bg-isuzu-red text-white text-[10px] font-semibold tracking-wide">BITURBO</span>
+                </div>
+                <span class="text-xs text-isuzu-muted">Hi-Lander 4 ประตู ขุมพลัง Biturbo</span>
+              </div>
+              <span class="car-check w-5 h-5 rounded-full border-2 border-neutral-300 flex items-center justify-center shrink-0 transition"></span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Group 4: V-Cross -->
+        <section class="car-group" data-group="vcross">
+          <div class="flex items-center gap-2 mb-2 px-0.5">
+            <span class="w-1 h-4 rounded-full bg-isuzu-red"></span>
+            <h4 class="font-display font-semibold text-sm text-isuzu-navy">วี-ครอส 4x4</h4>
+            <span class="text-[11px] text-isuzu-muted">V-Cross 4x4</span>
+          </div>
+          <div class="bg-white rounded-[4px] border border-isuzu-line divide-y divide-isuzu-line overflow-hidden">
+            <button type="button" class="car-option w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-isuzu-ice/70 transition"
+              data-value="วีครอส 2 ประตู" data-category="วี-ครอส">
+              <div class="min-w-0">
+                <p class="text-[15px] font-medium text-isuzu-ink leading-snug">วีครอส 2 ประตู</p>
+                <span class="inline-block mt-1 px-2 py-0.5 rounded-[2px] bg-isuzu-navy/10 text-isuzu-navy text-[11px] font-medium">ขับเคลื่อน 4 ล้อ</span>
+              </div>
+              <span class="car-check w-5 h-5 rounded-full border-2 border-neutral-300 flex items-center justify-center shrink-0 transition"></span>
+            </button>
+            <button type="button" class="car-option w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-isuzu-ice/70 transition"
+              data-value="วีครอส 4 ประตู" data-category="วี-ครอส">
+              <div class="min-w-0">
+                <p class="text-[15px] font-medium text-isuzu-ink leading-snug">วีครอส 4 ประตู</p>
+                <span class="inline-block mt-1 px-2 py-0.5 rounded-[2px] bg-isuzu-navy/10 text-isuzu-navy text-[11px] font-medium">ขับเคลื่อน 4 ล้อ</span>
+              </div>
+              <span class="car-check w-5 h-5 rounded-full border-2 border-neutral-300 flex items-center justify-center shrink-0 transition"></span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Group 5: MU-X -->
+        <section class="car-group" data-group="mux">
+          <div class="flex items-center gap-2 mb-2 px-0.5">
+            <span class="w-1 h-4 rounded-full bg-isuzu-red"></span>
+            <h4 class="font-display font-semibold text-sm text-isuzu-navy">มิว-เอ็กซ์</h4>
+            <span class="text-[11px] text-isuzu-muted">ISUZU MU-X SUV</span>
+          </div>
+          <div class="bg-white rounded-[4px] border border-isuzu-line divide-y divide-isuzu-line overflow-hidden">
+            <button type="button" class="car-option w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-isuzu-ice/70 transition"
+              data-value="มิวเอ็กซ์ เกรด RS หรือ Ultimate" data-category="มิว-เอ็กซ์">
+              <div class="min-w-0">
+                <p class="text-[15px] font-medium text-isuzu-ink leading-snug">มิวเอ็กซ์ เกรด RS หรือ Ultimate</p>
+                <span class="inline-block mt-1 px-2 py-0.5 rounded-[2px] bg-isuzu-red/10 text-isuzu-red text-[11px] font-medium">รุ่นท็อป / สปอร์ต</span>
+              </div>
+              <span class="car-check w-5 h-5 rounded-full border-2 border-neutral-300 flex items-center justify-center shrink-0 transition"></span>
+            </button>
+            <button type="button" class="car-option w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-isuzu-ice/70 transition"
+              data-value="มิวเอ็กซ์ เกรด Elegant หรือ Active" data-category="มิว-เอ็กซ์">
+              <div class="min-w-0">
+                <p class="text-[15px] font-medium text-isuzu-ink leading-snug">มิวเอ็กซ์ เกรด Elegant หรือ Active</p>
+                <span class="inline-block mt-1 px-2 py-0.5 rounded-[2px] bg-isuzu-ice text-isuzu-navy text-[11px] font-medium">รุ่นคุ้มค่า / ครอบครัว</span>
+              </div>
+              <span class="car-check w-5 h-5 rounded-full border-2 border-neutral-300 flex items-center justify-center shrink-0 transition"></span>
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
   <script>
     // =========================================================================
     // [สำคัญ] นำ Web App URL ที่ได้จากการ Deploy Google Apps Script (Code.gs) มาวางแทนที่ตรงนี้
@@ -522,6 +717,14 @@
     const phoneInput = document.getElementById('phone');
     const phoneCounter = document.getElementById('phoneCounter');
     const carModelSelect = document.getElementById('carModel');
+    const carModelTrigger = document.getElementById('carModelTrigger');
+    const carModelDisplay = document.getElementById('carModelDisplay');
+    const carModelCategoryBadge = document.getElementById('carModelCategoryBadge');
+    const carModelModal = document.getElementById('carModelModal');
+    const closeCarModelBtn = document.getElementById('closeCarModelBtn');
+    const carModelTabs = document.querySelectorAll('.car-tab');
+    const carModelGroups = document.querySelectorAll('.car-group');
+    const carModelOptions = document.querySelectorAll('.car-option');
     const notesInput = document.getElementById('notes');
     const pdpaCheckbox = document.getElementById('pdpaConsent');
     const submitBtn = document.getElementById('submitBtn');
@@ -620,10 +823,86 @@
       }
     });
 
-    carModelSelect.addEventListener('change', () => {
-      if (carModelSelect.value) {
-        setFieldError(carModelError, carModelSelect, '');
+    // Custom Car Model Picker logic
+    const checkIconSvg = '<svg class="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>';
+
+    function setSelectedCarModel(value, category) {
+      carModelSelect.value = value || '';
+
+      if (value) {
+        carModelDisplay.textContent = value;
+        carModelDisplay.classList.remove('text-neutral-400');
+        carModelDisplay.classList.add('text-isuzu-ink', 'font-medium');
+        if (category) {
+          carModelCategoryBadge.textContent = category;
+          carModelCategoryBadge.classList.remove('hidden');
+        }
+        setFieldError(carModelError, carModelTrigger, '');
+      } else {
+        carModelDisplay.textContent = 'กรุณาเลือกรุ่นรถอีซูซุที่สนใจ';
+        carModelDisplay.classList.add('text-neutral-400');
+        carModelDisplay.classList.remove('text-isuzu-ink', 'font-medium');
+        carModelCategoryBadge.textContent = '';
+        carModelCategoryBadge.classList.add('hidden');
       }
+
+      carModelOptions.forEach((opt) => {
+        const isSelected = opt.dataset.value === value;
+        const checkEl = opt.querySelector('.car-check');
+        opt.classList.toggle('bg-isuzu-ice', isSelected);
+        if (isSelected) {
+          checkEl.classList.remove('border-neutral-300');
+          checkEl.classList.add('border-isuzu-navy', 'bg-isuzu-navy');
+          checkEl.innerHTML = checkIconSvg;
+        } else {
+          checkEl.classList.add('border-neutral-300');
+          checkEl.classList.remove('border-isuzu-navy', 'bg-isuzu-navy');
+          checkEl.innerHTML = '';
+        }
+      });
+    }
+
+    function filterCarGroups(filter) {
+      carModelTabs.forEach((tab) => {
+        const active = tab.dataset.filter === filter;
+        tab.classList.toggle('bg-isuzu-red', active);
+        tab.classList.toggle('text-white', active);
+        tab.classList.toggle('border-isuzu-red', active);
+        tab.classList.toggle('bg-white', !active);
+        tab.classList.toggle('text-isuzu-ink', !active);
+        tab.classList.toggle('border-isuzu-line', !active);
+      });
+
+      carModelGroups.forEach((group) => {
+        const show = filter === 'all' || group.dataset.group === filter;
+        group.classList.toggle('hidden', !show);
+      });
+    }
+
+    carModelTrigger.addEventListener('click', () => {
+      carModelTrigger.setAttribute('aria-expanded', 'true');
+      openModal(carModelModal);
+    });
+
+    function closeCarModelModal() {
+      carModelTrigger.setAttribute('aria-expanded', 'false');
+      closeModal(carModelModal);
+    }
+
+    closeCarModelBtn.addEventListener('click', closeCarModelModal);
+    carModelModal.addEventListener('click', (e) => {
+      if (e.target === carModelModal) closeCarModelModal();
+    });
+
+    carModelTabs.forEach((tab) => {
+      tab.addEventListener('click', () => filterCarGroups(tab.dataset.filter));
+    });
+
+    carModelOptions.forEach((opt) => {
+      opt.addEventListener('click', () => {
+        setSelectedCarModel(opt.dataset.value, opt.dataset.category);
+        closeCarModelModal();
+      });
     });
 
     document.querySelectorAll('input[name="contactTime"]').forEach((radio) => {
@@ -662,6 +941,7 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        if (!carModelModal.classList.contains('hidden')) closeCarModelModal();
         if (!pdpaModal.classList.contains('hidden')) closeModal(pdpaModal);
         if (!successModal.classList.contains('hidden')) closeModal(successModal);
       }
@@ -695,11 +975,11 @@
       }
 
       if (!carModel) {
-        setFieldError(carModelError, carModelSelect, 'กรุณาเลือกรุ่นรถที่สนใจ');
+        setFieldError(carModelError, carModelTrigger, 'กรุณาเลือกรุ่นรถที่สนใจ');
         isValid = false;
-        firstInvalidEl = firstInvalidEl || carModelSelect;
+        firstInvalidEl = firstInvalidEl || carModelTrigger;
       } else {
-        setFieldError(carModelError, carModelSelect, '');
+        setFieldError(carModelError, carModelTrigger, '');
       }
 
       if (!selectedTime) {
@@ -765,6 +1045,8 @@
         document.getElementById('summaryTime').textContent = payload.contactTime;
 
         form.reset();
+        setSelectedCarModel('', '');
+        filterCarGroups('all');
         phoneCounter.textContent = '0/10';
         phoneCounter.classList.remove('text-isuzu-navy', 'font-medium', 'text-isuzu-red');
         phoneCounter.classList.add('text-neutral-400');
