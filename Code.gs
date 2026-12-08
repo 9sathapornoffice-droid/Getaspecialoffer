@@ -13,6 +13,8 @@ const HEADERS = [
   'ช่วงเวลาที่สะดวกติดต่อ',
   'รายละเอียดเพิ่มเติม',
   'สถานะ',
+  'ประเภทเอกสาร',
+  'เลขบัตรประชาชน / เลขหนังสือเดินทาง',
 ];
 
 /**
@@ -30,22 +32,31 @@ function doPost(e) {
     // ตรวจสอบความถูกต้องของข้อมูลฝั่งเซิร์ฟเวอร์
     const fullName = String(data.fullName || '').trim();
     const rawPhone = String(data.phone || '').replace(/\D/g, '');
+    const idType = String(data.idType || 'เลขบัตรประชาชน').trim();
+    const rawIdNumber = idType === 'เลขบัตรประชาชน'
+      ? String(data.idNumber || '').replace(/\D/g, '')
+      : String(data.idNumber || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase();
     const carModel = String(data.carModel || '').trim();
     const contactTime = String(data.contactTime || '').trim();
     const notes = String(data.notes || '').trim();
 
-    if (!fullName || !/^0[0-9]{9}$/.test(rawPhone) || !carModel || !contactTime) {
+    const isIdValid = idType === 'เลขบัตรประชาชน'
+      ? /^[0-9]{13}$/.test(rawIdNumber)
+      : /^[A-Za-z0-9]{6,20}$/.test(rawIdNumber);
+
+    if (!fullName || !/^0[0-9]{9}$/.test(rawPhone) || !isIdValid || !carModel || !contactTime) {
       return createJsonResponse_({
         status: 'error',
-        message: 'ข้อมูลที่จำเป็นไม่ครบถ้วน หรือรูปแบบเบอร์โทรศัพท์ไม่ถูกต้อง',
+        message: 'ข้อมูลที่จำเป็นไม่ครบถ้วน หรือรูปแบบเบอร์โทรศัพท์ / เลขบัตรไม่ถูกต้อง',
       });
     }
 
     const sheet = getOrCreateLeadsSheet_();
     const timestamp = Utilities.formatDate(new Date(), TIMEZONE, 'dd/MM/yyyy HH:mm:ss');
 
-    // เติม ' นำหน้าเบอร์โทร เพื่อบังคับให้ Google Sheets เก็บเป็นข้อความ (ไม่ตัดเลข 0 ตัวหน้า)
+    // เติม ' นำหน้าเบอร์โทรและเลขบัตร เพื่อบังคับให้ Google Sheets เก็บเป็นข้อความ (ไม่ตัดเลข 0 / ไม่เป็นรูปวิทยาศาสตร์)
     const phoneAsText = "'" + rawPhone;
+    const idNumberAsText = "'" + rawIdNumber;
 
     sheet.appendRow([
       timestamp,
@@ -55,6 +66,8 @@ function doPost(e) {
       contactTime,
       notes,
       'รอติดต่อ',
+      idType,
+      idNumberAsText,
     ]);
 
     return createJsonResponse_({
@@ -107,13 +120,14 @@ function getOrCreateLeadsSheet_() {
     sheet = ss.insertSheet(SHEET_NAME);
   }
 
-  // ตรวจสอบว่ามีหัวตารางหรือยัง (ถ้าแถวที่ 1 ว่าง ให้สร้างหัวตาราง)
+  // ตรวจสอบหัวตาราง (รองรับทั้งชีตใหม่ และชีตเดิมที่ยังไม่มีคอลัมน์ใหม่)
   const firstRowValues = sheet.getRange(1, 1, 1, HEADERS.length).getValues()[0];
-  const hasHeader = firstRowValues.some(function (cell) {
+  const colWidths = [165, 190, 130, 230, 190, 260, 110, 150, 220];
+  const hasAnyHeader = firstRowValues.some(function (cell) {
     return String(cell).trim() !== '';
   });
 
-  if (!hasHeader) {
+  if (!hasAnyHeader) {
     const headerRange = sheet.getRange(1, 1, 1, HEADERS.length);
     headerRange.setValues([HEADERS]);
     headerRange
@@ -123,10 +137,22 @@ function getOrCreateLeadsSheet_() {
       .setHorizontalAlignment('center');
     sheet.setFrozenRows(1);
 
-    // ตั้งความกว้างคอลัมน์ให้อ่านง่าย
-    const colWidths = [165, 190, 130, 230, 190, 260, 110];
     colWidths.forEach(function (width, idx) {
       sheet.setColumnWidth(idx + 1, width);
+    });
+  } else {
+    // เติมหัวตารางคอลัมน์ใหม่ที่ยังว่าง (เช่น คอลัมน์ H, I) โดยไม่กระทบข้อมูลแถวเดิม
+    HEADERS.forEach(function (title, idx) {
+      if (String(firstRowValues[idx] || '').trim() === '') {
+        const cell = sheet.getRange(1, idx + 1);
+        cell
+          .setValue(title)
+          .setFontWeight('bold')
+          .setBackground('#0B2545')
+          .setFontColor('#FFFFFF')
+          .setHorizontalAlignment('center');
+        sheet.setColumnWidth(idx + 1, colWidths[idx]);
+      }
     });
   }
 

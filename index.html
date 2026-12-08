@@ -265,6 +265,35 @@
             </div>
           </div>
 
+          <!-- 2.5 เลขบัตรประชาชน / เลขหนังสือเดินทาง -->
+          <fieldset>
+            <div class="flex items-baseline justify-between mb-2.5">
+              <legend class="block text-sm font-medium text-isuzu-ink">
+                เลขบัตรประชาชน / เลขหนังสือเดินทาง <span class="text-isuzu-red">*</span>
+              </legend>
+              <span id="idNumberCounter" class="text-xs text-neutral-400 tabular-nums">0/13</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-6 mb-3">
+              <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+                <input type="radio" name="idType" value="เลขบัตรประชาชน" checked
+                  class="h-5 w-5 accent-isuzu-red cursor-pointer" />
+                <span class="text-[15px] text-isuzu-ink">เลขบัตรประชาชน</span>
+              </label>
+
+              <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+                <input type="radio" name="idType" value="เลขหนังสือเดินทาง"
+                  class="h-5 w-5 accent-isuzu-red cursor-pointer" />
+                <span class="text-[15px] text-isuzu-ink">เลขหนังสือเดินทาง</span>
+              </label>
+            </div>
+
+            <input type="text" id="idNumber" name="idNumber" inputmode="numeric" maxlength="13" required
+              placeholder="กรอกเลขบัตรประชาชน 13 หลัก"
+              class="w-full h-12 px-4 rounded-[2px] border border-isuzu-line bg-isuzu-field text-[15px] text-isuzu-ink tracking-wide placeholder:text-neutral-400 placeholder:tracking-normal focus:bg-white focus:outline-none focus:border-isuzu-navy transition" />
+            <p id="idNumberError" class="hidden mt-1.5 text-xs text-isuzu-red"></p>
+          </fieldset>
+
           <!-- 3. รุ่นรถที่สนใจ -->
           <div>
             <label for="carModelTrigger" class="block text-sm font-medium text-isuzu-ink mb-2">
@@ -484,6 +513,10 @@
           <div class="flex justify-between gap-3">
             <span class="text-isuzu-muted shrink-0">เบอร์ติดต่อ</span>
             <span id="summaryPhone" class="font-medium text-isuzu-ink text-right tabular-nums"></span>
+          </div>
+          <div class="flex justify-between gap-3">
+            <span id="summaryIdLabel" class="text-isuzu-muted shrink-0">เลขบัตรประชาชน</span>
+            <span id="summaryIdNumber" class="font-medium text-isuzu-ink text-right tabular-nums"></span>
           </div>
           <div class="flex justify-between gap-3">
             <span class="text-isuzu-muted shrink-0">รุ่นรถที่สนใจ</span>
@@ -716,6 +749,9 @@
     const fullNameInput = document.getElementById('fullName');
     const phoneInput = document.getElementById('phone');
     const phoneCounter = document.getElementById('phoneCounter');
+    const idTypeRadios = document.querySelectorAll('input[name="idType"]');
+    const idNumberInput = document.getElementById('idNumber');
+    const idNumberCounter = document.getElementById('idNumberCounter');
     const carModelSelect = document.getElementById('carModel');
     const carModelTrigger = document.getElementById('carModelTrigger');
     const carModelDisplay = document.getElementById('carModelDisplay');
@@ -737,6 +773,7 @@
 
     const fullNameError = document.getElementById('fullNameError');
     const phoneError = document.getElementById('phoneError');
+    const idNumberError = document.getElementById('idNumberError');
     const carModelError = document.getElementById('carModelError');
     const contactTimeError = document.getElementById('contactTimeError');
 
@@ -820,6 +857,62 @@
     fullNameInput.addEventListener('input', () => {
       if (fullNameInput.value.trim().length >= 2) {
         setFieldError(fullNameError, fullNameInput, '');
+      }
+    });
+
+    function getSelectedIdType() {
+      const checked = document.querySelector('input[name="idType"]:checked');
+      return checked ? checked.value : 'เลขบัตรประชาชน';
+    }
+
+    function updateIdInputMode(clearValue) {
+      const isThaiId = getSelectedIdType() === 'เลขบัตรประชาชน';
+      if (clearValue) {
+        idNumberInput.value = '';
+      }
+      if (isThaiId) {
+        idNumberInput.setAttribute('inputmode', 'numeric');
+        idNumberInput.setAttribute('maxlength', '13');
+        idNumberInput.placeholder = 'กรอกเลขบัตรประชาชน 13 หลัก';
+        idNumberCounter.classList.remove('hidden');
+        const digits = idNumberInput.value.replace(/\D/g, '').slice(0, 13);
+        idNumberInput.value = digits;
+        idNumberCounter.textContent = `${digits.length}/13`;
+        idNumberCounter.classList.toggle('text-isuzu-navy', digits.length === 13);
+        idNumberCounter.classList.toggle('font-medium', digits.length === 13);
+        idNumberCounter.classList.toggle('text-neutral-400', digits.length !== 13);
+      } else {
+        idNumberInput.setAttribute('inputmode', 'text');
+        idNumberInput.setAttribute('maxlength', '20');
+        idNumberInput.placeholder = 'กรอกเลขหนังสือเดินทาง (เช่น AA1234567)';
+        idNumberCounter.classList.add('hidden');
+      }
+      setFieldError(idNumberError, idNumberInput, '');
+    }
+
+    idTypeRadios.forEach((radio) => {
+      radio.addEventListener('change', () => updateIdInputMode(true));
+    });
+
+    idNumberInput.addEventListener('input', () => {
+      if (getSelectedIdType() === 'เลขบัตรประชาชน') {
+        const digits = idNumberInput.value.replace(/\D/g, '').slice(0, 13);
+        idNumberInput.value = digits;
+        idNumberCounter.textContent = `${digits.length}/13`;
+        if (digits.length === 13) {
+          idNumberCounter.classList.remove('text-neutral-400');
+          idNumberCounter.classList.add('text-isuzu-navy', 'font-medium');
+          setFieldError(idNumberError, idNumberInput, '');
+        } else {
+          idNumberCounter.classList.remove('text-isuzu-navy', 'font-medium');
+          idNumberCounter.classList.add('text-neutral-400');
+        }
+      } else {
+        const passport = idNumberInput.value.replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 20);
+        idNumberInput.value = passport;
+        if (passport.length >= 6) {
+          setFieldError(idNumberError, idNumberInput, '');
+        }
       }
     });
 
@@ -955,6 +1048,8 @@
 
       const fullName = fullNameInput.value.trim();
       const phone = phoneInput.value.trim();
+      const idType = getSelectedIdType();
+      const idNumber = idNumberInput.value.trim();
       const carModel = carModelSelect.value;
       const selectedTime = document.querySelector('input[name="contactTime"]:checked');
 
@@ -972,6 +1067,24 @@
         firstInvalidEl = firstInvalidEl || phoneInput;
       } else {
         setFieldError(phoneError, phoneInput, '');
+      }
+
+      if (idType === 'เลขบัตรประชาชน') {
+        if (!/^[0-9]{13}$/.test(idNumber)) {
+          setFieldError(idNumberError, idNumberInput, 'กรุณากรอกเลขบัตรประชาชนให้ครบ 13 หลัก');
+          isValid = false;
+          firstInvalidEl = firstInvalidEl || idNumberInput;
+        } else {
+          setFieldError(idNumberError, idNumberInput, '');
+        }
+      } else {
+        if (!/^[A-Za-z0-9]{6,20}$/.test(idNumber)) {
+          setFieldError(idNumberError, idNumberInput, 'กรุณากรอกเลขหนังสือเดินทางให้ถูกต้อง (6-20 ตัวอักษร/ตัวเลข)');
+          isValid = false;
+          firstInvalidEl = firstInvalidEl || idNumberInput;
+        } else {
+          setFieldError(idNumberError, idNumberInput, '');
+        }
       }
 
       if (!carModel) {
@@ -1016,6 +1129,8 @@
       const payload = {
         fullName: fullNameInput.value.trim(),
         phone: phoneInput.value.trim(),
+        idType: getSelectedIdType(),
+        idNumber: idNumberInput.value.trim(),
         carModel: carModelSelect.value,
         contactTime: selectedTime,
         notes: notesInput.value.trim(),
@@ -1041,10 +1156,13 @@
 
         document.getElementById('summaryName').textContent = payload.fullName;
         document.getElementById('summaryPhone').textContent = payload.phone;
+        document.getElementById('summaryIdLabel').textContent = payload.idType;
+        document.getElementById('summaryIdNumber').textContent = payload.idNumber;
         document.getElementById('summaryModel').textContent = payload.carModel;
         document.getElementById('summaryTime').textContent = payload.contactTime;
 
         form.reset();
+        updateIdInputMode(false);
         setSelectedCarModel('', '');
         filterCarGroups('all');
         phoneCounter.textContent = '0/10';
