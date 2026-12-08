@@ -4,6 +4,7 @@
  */
 
 const SHEET_NAME = 'Leads';
+const SALES_SHEET_NAME = 'Sales';
 const TIMEZONE = 'Asia/Bangkok';
 const HEADERS = [
   'วัน-เวลาที่ลงทะเบียน',
@@ -15,6 +16,25 @@ const HEADERS = [
   'สถานะ',
   'ประเภทเอกสาร',
   'เลขบัตรประชาชน / เลขหนังสือเดินทาง',
+  'เซลล์ผู้ดูแล',
+  'ผลการติดตาม',
+];
+
+const STATUS_OPTIONS = [
+  'รอติดต่อ',
+  'ติดต่อกลับแล้ว',
+  'ไม่รับสาย / ติดต่อไม่ได้',
+  'นัดทดลองขับ',
+  'ปิดการขาย',
+];
+
+const FOLLOWUP_OPTIONS = [
+  'รอติดตามผล',
+  'สนใจมาก (นัดโชว์รูม/ทดลองขับ)',
+  'สนใจ / ขอตัดสินใจ',
+  'ขอเปรียบเทียบ / ดูเงื่อนไข',
+  'ยังไม่สนใจ',
+  'จองแล้ว',
 ];
 
 /**
@@ -68,7 +88,12 @@ function doPost(e) {
       'รอติดต่อ',
       idType,
       idNumberAsText,
+      '',
+      'รอติดตามผล',
     ]);
+
+    // ใส่ Drop-down ให้แถวที่เพิ่งเพิ่มเข้ามา
+    applyDropdowns_(sheet, sheet.getLastRow(), 1);
 
     return createJsonResponse_({
       status: 'success',
@@ -122,7 +147,7 @@ function getOrCreateLeadsSheet_() {
 
   // ตรวจสอบหัวตาราง (รองรับทั้งชีตใหม่ และชีตเดิมที่ยังไม่มีคอลัมน์ใหม่)
   const firstRowValues = sheet.getRange(1, 1, 1, HEADERS.length).getValues()[0];
-  const colWidths = [165, 190, 130, 230, 190, 260, 110, 150, 220];
+  const colWidths = [165, 190, 130, 230, 190, 260, 145, 150, 220, 170, 220];
   const hasAnyHeader = firstRowValues.some(function (cell) {
     return String(cell).trim() !== '';
   });
@@ -140,8 +165,13 @@ function getOrCreateLeadsSheet_() {
     colWidths.forEach(function (width, idx) {
       sheet.setColumnWidth(idx + 1, width);
     });
+
+    // ใส่ Drop-down ให้ทุกแถวตั้งแต่แถวที่ 2
+    const rowCount = Math.max(sheet.getMaxRows() - 1, 1);
+    applyDropdowns_(sheet, 2, rowCount);
   } else {
-    // เติมหัวตารางคอลัมน์ใหม่ที่ยังว่าง (เช่น คอลัมน์ H, I) โดยไม่กระทบข้อมูลแถวเดิม
+    // เติมหัวตารางคอลัมน์ใหม่ที่ยังว่าง (เช่น คอลัมน์ H, I, J, K) โดยไม่กระทบข้อมูลแถวเดิม
+    let addedNewHeader = false;
     HEADERS.forEach(function (title, idx) {
       if (String(firstRowValues[idx] || '').trim() === '') {
         const cell = sheet.getRange(1, idx + 1);
@@ -152,11 +182,80 @@ function getOrCreateLeadsSheet_() {
           .setFontColor('#FFFFFF')
           .setHorizontalAlignment('center');
         sheet.setColumnWidth(idx + 1, colWidths[idx]);
+        addedNewHeader = true;
       }
     });
+
+    if (addedNewHeader) {
+      const rowCount = Math.max(sheet.getMaxRows() - 1, 1);
+      applyDropdowns_(sheet, 2, rowCount);
+    }
   }
 
   return sheet;
+}
+
+/**
+ * ดึงชีต "Sales" สำหรับเก็บรายชื่อเซลล์ (แก้ไขชื่อเซลล์ในคอลัมน์ A ได้ตลอดเวลา)
+ */
+function getOrCreateSalesSheet_(ss) {
+  let salesSheet = ss.getSheetByName(SALES_SHEET_NAME);
+  if (!salesSheet) {
+    salesSheet = ss.insertSheet(SALES_SHEET_NAME);
+    const header = salesSheet.getRange(1, 1);
+    header
+      .setValue('รายชื่อเซลล์')
+      .setFontWeight('bold')
+      .setBackground('#0B2545')
+      .setFontColor('#FFFFFF')
+      .setHorizontalAlignment('center');
+    salesSheet.setFrozenRows(1);
+    salesSheet.setColumnWidth(1, 200);
+    salesSheet.getRange(2, 1, 3, 1).setValues([
+      ['เซลล์ 1 (แก้ไขชื่อที่นี่)'],
+      ['เซลล์ 2 (แก้ไขชื่อที่นี่)'],
+      ['เซลล์ 3 (แก้ไขชื่อที่นี่)'],
+    ]);
+  }
+  return salesSheet;
+}
+
+/**
+ * ใส่ Drop-down ให้คอลัมน์ สถานะ (G), เซลล์ผู้ดูแล (J), และ ผลการติดตาม (K)
+ */
+function applyDropdowns_(sheet, startRow, numRows) {
+  if (numRows < 1) return;
+
+  const ss = sheet.getParent();
+  const salesSheet = getOrCreateSalesSheet_(ss);
+
+  const statusRule = SpreadsheetApp.newDataValidation()
+    .requireValueInList(STATUS_OPTIONS, true)
+    .setAllowInvalid(true)
+    .build();
+
+  const salesRule = SpreadsheetApp.newDataValidation()
+    .requireValueInRange(salesSheet.getRange('A2:A100'), true)
+    .setAllowInvalid(true)
+    .build();
+
+  const followupRule = SpreadsheetApp.newDataValidation()
+    .requireValueInList(FOLLOWUP_OPTIONS, true)
+    .setAllowInvalid(true)
+    .build();
+
+  sheet.getRange(startRow, 7, numRows, 1).setDataValidation(statusRule);   // G: สถานะ
+  sheet.getRange(startRow, 10, numRows, 1).setDataValidation(salesRule);   // J: เซลล์ผู้ดูแล
+  sheet.getRange(startRow, 11, numRows, 1).setDataValidation(followupRule); // K: ผลการติดตาม
+}
+
+/**
+ * กดรันฟังก์ชันนี้ 1 ครั้งใน Apps Script เพื่อสร้างชีต Sales และใส่ Drop-down ให้แถวเดิมทั้งหมดทันที
+ */
+function setupDropdowns() {
+  const sheet = getOrCreateLeadsSheet_();
+  const rowCount = Math.max(sheet.getMaxRows() - 1, 1);
+  applyDropdowns_(sheet, 2, rowCount);
 }
 
 /**
