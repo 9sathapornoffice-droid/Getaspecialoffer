@@ -1,0 +1,198 @@
+[
+  {
+    "id": "srakathiam-hq",
+    "slug": "srakathiam-hq",
+    "nameTh": "อีซูซุ ตั้งเซียฮวด สาขาสระกะเทียม (สำนักงานใหญ่)",
+    "shortNameTh": "สาขาสระกะเทียม (สนง.ใหญ่)",
+    "isHeadquarters": true,
+    "addressTh": "76 หมู่ที่ 1 ตำบลสระกะเทียม อำเภอเมืองนครปฐม จังหวัดนครปฐม 73000",
+    "district": "เมืองนครปฐม",
+    "province": "นครปฐม",
+    "postalCode": "73000",
+    "phone": "098-289-6888 กด 1",
+    "phoneHref": "tel:0982896888",
+    "servicePhone": "098-289-6888 กด 1",
+    "lineUrl": "https://line.me/R/ti/p/@isuzutsh",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=อีซูซุตั้งเซียฮวด+สระกะเทียม+นครปฐม",
+    "coordinates": {
+      "lat": 13.8024,
+      "lng": 100.0158
+    },
+    "salesHours": {
+      "open": "08:00",
+      "close": "17:00",
+      "daysOpen": [1, 2, 3, 4, 5, 6],
+      "displayTh": "จันทร์ – เสาร์ 08:00 – 17:00 น."
+    },
+    "serviceHours": {
+      "open": "08:00",
+      "close": "17:00",
+      "daysOpen": [1, 2, 3, 4, 5, 6],
+      "displayTh": "จันทร์ – เสาร์ 08:00 – 17:00 น."
+    },
+    "services": [
+      "โชว์รูมจำหน่ายรถใหม่ทุกรุ่น",
+      "ศูนย์บริการเช็กระยะและซ่อมบำรุง",
+      "ศูนย์ซ่อมตัวถังและสีมาตรฐาน",
+      "คลังอะไหล่แท้และอุปกรณ์ตกแต่ง",
+      "รถทดลองขับพร้อมให้บริการ"
+    ],
+    "image": "/assets/hero/isuzu-full-lineup-banner.jpg"
+  },
+  {
+    "id": "banglen",
+    "slug": "banglen",
+    "nameTh": "อีซูซุ ตั้งเซียฮวด สาขาบางเลน",
+    "shortNameTh": "สาขาบางเลน",
+    "isHeadquarters": false,
+    "addressTh": "47 หมู่ที่ 11 ตำบลบางเลน อำเภอบางเลน จังหวัดนครปฐม 73130",
+    "district": "บางเลน",
+    "province": "นครปฐม",
+    "postalCode": "73130",
+    "phone": "098-289-6888 กด 2",
+    "phoneHref": "tel:0982896888",
+    "servicePhone": "098-289-6888 กด 2",
+    "lineUrl": "https://line.me/R/ti/p/@isuzutsh",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=อีซูซุตั้งเซียฮวด+บางเลน+นครปฐม",
+    "coordinates": {
+      "lat": 14.0218,
+      "lng": 100.1654
+    },
+    "salesHours": {
+      "open": "08:00",
+      "close": "17:00",
+      "daysOpen": [1, 2, 3, 4, 5, 6],
+      "displayTh": "จันทร์ – เสาร์ 08:00 – 17:00 น."
+    },
+    "serviceHours": {
+      "open": "08:00",
+      "close": "17:00",
+      "daysOpen": [1, 2, 3, 4, 5, 6],
+      "displayTh": "จันทร์ – เสาร์ 08:00 – 17:00 น."
+    },
+    "services": [
+      "โชว์รูมจำหน่ายรถใหม่ทุกรุ่น",
+      "ศูนย์บริการเช็กระยะและซ่อมบำรุง",
+      "บริการประเมินเทิร์นรถเก่า",
+      "รถทดลองขับพร้อมให้บริการ"
+    ],
+    "image": "/assets/hero/dmax-lineup-city-banner.jpg"
+  },
+  {
+    "id": "kamphaengsaen",
+    "slug": "kamphaengsaen",
+    "nameTh": "อีซูซุ ตั้งเซียฮวด สาขากำแพงแสน",
+    "shortNameTh": "สาขากำแพงแสน",
+    "isHeadquarters": false,
+    "addressTh": "49 หมู่ที่ 10 ตำบลวังน้ำเขียว อำเภอกำแพงแสน จังหวัดนครปฐม 73140",
+    "district": "กำแพงแสน",
+    "province": "นครปฐม",
+    "postalCode": "73140",
+    "phone": "098-289-6888 กด 3",
+    "phoneHref": "tel:0982896888",
+    "servicePhone": "098-289-6888 กด 3",
+    "lineUrl": "https://line.me/R/ti/p/@isuzutsh",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=อีซูซุตั้งเซียฮวด+กำแพงแสน+นครปฐม",
+    "coordinates": {
+      "lat": 14.0065,
+      "lng": 99.9852
+    },
+    "salesHours": {
+      "open": "08:00",
+      "close": "17:00",
+      "daysOpen": [1, 2, 3, 4, 5, 6],
+      "displayTh": "จันทร์ – เสาร์ 08:00 – 17:00 น."
+    },
+    "serviceHours": {
+      "open": "08:00",
+      "close": "17:00",
+      "daysOpen": [1, 2, 3, 4, 5, 6],
+      "displayTh": "จันทร์ – เสาร์ 08:00 – 17:00 น."
+    },
+    "services": [
+      "โชว์รูมจำหน่ายรถใหม่ทุกรุ่น",
+      "ศูนย์บริการเช็กระยะและซ่อมทั่วไป",
+      "อะไหล่แท้มาตรฐานอีซูซุ",
+      "รถทดลองขับพร้อมให้บริการ"
+    ],
+    "image": "/assets/hero/spacecab-hilander-banner.jpg"
+  },
+  {
+    "id": "tsh-mall",
+    "slug": "tsh-mall",
+    "nameTh": "อีซูซุ ตั้งเซียฮวด สาขาศูนย์การค้าตั้งเซียฮวด",
+    "shortNameTh": "สาขาศูนย์การค้าตั้งเซียฮวด",
+    "isHeadquarters": false,
+    "addressTh": "225 ถนนทวาราวดี ตำบลห้วยจรเข้ อำเภอเมืองนครปฐม จังหวัดนครปฐม 73000",
+    "district": "เมืองนครปฐม",
+    "province": "นครปฐม",
+    "postalCode": "73000",
+    "phone": "098-289-6888 กด 4",
+    "phoneHref": "tel:0982896888",
+    "servicePhone": "098-289-6888 กด 4",
+    "lineUrl": "https://line.me/R/ti/p/@isuzutsh",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=อีซูซุตั้งเซียฮวด+ถนนทวาราวดี+นครปฐม",
+    "coordinates": {
+      "lat": 13.8141,
+      "lng": 100.0605
+    },
+    "salesHours": {
+      "open": "08:00",
+      "close": "17:00",
+      "daysOpen": [1, 2, 3, 4, 5, 6],
+      "displayTh": "จันทร์ – เสาร์ 08:00 – 17:00 น."
+    },
+    "serviceHours": {
+      "open": "08:00",
+      "close": "17:00",
+      "daysOpen": [1, 2, 3, 4, 5, 6],
+      "displayTh": "จันทร์ – เสาร์ 08:00 – 17:00 น."
+    },
+    "services": [
+      "โชว์รูมใจกลางเมืองนครปฐม",
+      "ให้คำปรึกษาสินเชื่อและข้อเสนอพิเศษ",
+      "บริการประเมินเทิร์นรถเก่า",
+      "รถทดลองขับพร้อมให้บริการ"
+    ],
+    "image": "/assets/hero/mux-uncharted-banner.jpg"
+  },
+  {
+    "id": "ratchaburi",
+    "slug": "ratchaburi",
+    "nameTh": "อีซูซุ ตั้งเซียฮวด สาขาราชบุรี",
+    "shortNameTh": "สาขาราชบุรี",
+    "isHeadquarters": false,
+    "addressTh": "79 หมู่ที่ 5 ตำบลโคกหม้อ อำเภอเมืองราชบุรี จังหวัดราชบุรี 70000",
+    "district": "เมืองราชบุรี",
+    "province": "ราชบุรี",
+    "postalCode": "70000",
+    "phone": "098-289-6888 กด 5",
+    "phoneHref": "tel:0982896888",
+    "servicePhone": "098-289-6888 กด 5",
+    "lineUrl": "https://line.me/R/ti/p/@isuzutsh",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=อีซูซุตั้งเซียฮวด+ราชบุรี+โคกหม้อ",
+    "coordinates": {
+      "lat": 13.5282,
+      "lng": 99.8321
+    },
+    "salesHours": {
+      "open": "08:00",
+      "close": "17:00",
+      "daysOpen": [1, 2, 3, 4, 5, 6],
+      "displayTh": "จันทร์ – เสาร์ 08:00 – 17:00 น."
+    },
+    "serviceHours": {
+      "open": "08:00",
+      "close": "17:00",
+      "daysOpen": [1, 2, 3, 4, 5, 6],
+      "displayTh": "จันทร์ – เสาร์ 08:00 – 17:00 น."
+    },
+    "services": [
+      "โชว์รูมจำหน่ายรถใหม่ทุกรุ่น",
+      "ศูนย์บริการเช็กระยะและซ่อมบำรุง",
+      "ศูนย์ซ่อมตัวถังและสีมาตรฐาน",
+      "รถทดลองขับพร้อมให้บริการ"
+    ],
+    "image": "/assets/hero/dmax-vcross-banner.jpg"
+  }
+]

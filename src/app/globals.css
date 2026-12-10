@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --brand-red: #E11D24;
+    --brand-red-bright: #ED1C24;
+    --brand-navy: #0F2440;
+    --brand-gold: #C69B4B;
+    --surface-obsidian: #111318;
+    --surface-canvas: #F7F7F8;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-noto-sans-thai), sans-serif;
+    color: #111318;
+    background-color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    caret-color: #E11D24;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    overflow-x: hidden;
+    line-height: 1.65;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-kanit), sans-serif;
+    text-wrap: balance;
+  }
+
+  a {
+    text-underline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: rgba(225, 29, 36, 0.16);
+    color: #111318;
+  }
+
+  :focus-visible {
+    outline: 2px solid #E11D24;
+    outline-offset: 2px;
+  }
+
+  /* Custom subtle scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #f1f2f4;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #c5c9d1;
+    border-radius: 9999px;
+    border: 2px solid #f1f2f4;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #9ca3af;
+  }
+}
+
+@layer utilities {
+  .tabular-price {
+    font-family: var(--font-inter), var(--font-noto-sans-thai), sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .studio-backdrop {
+    background: radial-gradient(
+      ellipse at 50% 62%,
+      #eceef2 0%,
+      #f6f7f9 52%,
+      #ffffff 100%
+    );
+  }
+
+  .studio-backdrop-dark {
+    background: radial-gradient(
+      ellipse at 50% 65%,
+      rgba(225, 29, 36, 0.12) 0%,
+      rgba(15, 36, 64, 0.35) 45%,
+      #111318 100%
+    );
+  }
+}
