@@ -1,8 +1,0 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
-  <rect width="800" height="500" fill="#1A1D24"/>
-  <circle cx="400" cy="270" r="180" fill="#E11D24" fill-opacity="0.08"/>
-  <rect x="64" y="64" width="48" height="4" rx="2" fill="#E11D24"/>
-  <text x="64" y="235" font-family="sans-serif" font-size="34" font-weight="700" fill="#FFFFFF" letter-spacing="1">NEWS & TIPS</text>
-  <text x="64" y="275" font-family="sans-serif" font-size="18" font-weight="500" fill="#B8C0CC">Isuzu Tang Sia Huat</text>
-  <text x="64" y="440" font-family="sans-serif" font-size="13" fill="#B8C0CC" opacity="0.75">ISUZU TANG SIA HUAT</text>
-</svg>
