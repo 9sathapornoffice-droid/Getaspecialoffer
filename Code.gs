@@ -41,12 +41,7 @@ const FOLLOWUP_OPTIONS = [
  * รับคำขอ POST จากหน้าเว็บ index.html
  */
 function doPost(e) {
-  const lock = LockService.getScriptLock();
-
   try {
-    // ป้องกันการเขียนทับแถวเมื่อมีลูกค้ากดส่งพร้อมกันหลายคน
-    lock.waitLock(15000);
-
     const data = parseRequestData_(e);
 
     // ตรวจสอบความถูกต้องของข้อมูลฝั่งเซิร์ฟเวอร์
@@ -71,29 +66,36 @@ function doPost(e) {
       });
     }
 
-    const sheet = getOrCreateLeadsSheet_();
     const timestamp = Utilities.formatDate(new Date(), TIMEZONE, 'dd/MM/yyyy HH:mm:ss');
 
     // เติม ' นำหน้าเบอร์โทรและเลขบัตร เพื่อบังคับให้ Google Sheets เก็บเป็นข้อความ (ไม่ตัดเลข 0 / ไม่เป็นรูปวิทยาศาสตร์)
     const phoneAsText = "'" + rawPhone;
     const idNumberAsText = "'" + rawIdNumber;
 
-    sheet.appendRow([
-      timestamp,
-      fullName,
-      phoneAsText,
-      carModel,
-      contactTime,
-      notes,
-      'รอติดต่อ',
-      idType,
-      idNumberAsText,
-      '',
-      'รอติดตามผล',
-    ]);
+    const lock = LockService.getScriptLock();
+    // ป้องกันการเขียนทับแถวเมื่อมีลูกค้ากดส่งพร้อมกันหลายคน
+    lock.waitLock(15000);
+    try {
+      // Fast-path: ดึงชีต Leads โดยตรงเพื่อลดการอ่านหัวตารางและตั้งค่า Drop-down ซ้ำทุกครั้งที่ส่งฟอร์ม
+      const ss = SpreadsheetApp.getActiveSpreadsheet();
+      const sheet = ss.getSheetByName(SHEET_NAME) || getOrCreateLeadsSheet_();
 
-    // ใส่ Drop-down ให้แถวที่เพิ่งเพิ่มเข้ามา
-    applyDropdowns_(sheet, sheet.getLastRow(), 1);
+      sheet.appendRow([
+        timestamp,
+        fullName,
+        phoneAsText,
+        carModel,
+        contactTime,
+        notes,
+        'รอติดต่อ',
+        idType,
+        idNumberAsText,
+        '',
+        'รอติดตามผล',
+      ]);
+    } finally {
+      lock.releaseLock();
+    }
 
     return createJsonResponse_({
       status: 'success',
@@ -105,8 +107,6 @@ function doPost(e) {
       status: 'error',
       message: 'เกิดข้อผิดพลาดฝั่งเซิร์ฟเวอร์: ' + err.message,
     });
-  } finally {
-    lock.releaseLock();
   }
 }
 

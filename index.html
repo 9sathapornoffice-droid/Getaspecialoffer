@@ -13,6 +13,8 @@
   <!-- Google Fonts: Kanit & Prompt -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://script.google.com" crossorigin />
+  <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&family=Prompt:wght@300;400;500;600&display=swap"
     rel="stylesheet" />
@@ -282,14 +284,14 @@
       <div id="heroSlideVideo1"
         class="absolute inset-0 transition-opacity duration-700 ease-in-out opacity-0 pointer-events-none z-0 bg-black">
         <video id="heroAutoVideo1" src="assets/hero-isuzu-video.mp4" poster="assets/hero-banner.jpg" muted playsinline
-          preload="auto" class="w-full h-full object-cover bg-black"></video>
+          preload="metadata" class="w-full h-full object-cover bg-black"></video>
       </div>
 
       <!-- Slide 3: Full 16:9 Auto-Playing Video 2 (THE NEW MU-X 15s) -->
       <div id="heroSlideVideo2"
         class="absolute inset-0 transition-opacity duration-700 ease-in-out opacity-0 pointer-events-none z-0 bg-black">
         <video id="heroAutoVideo2" src="assets/hero-mux-video.mp4" poster="assets/hero-banner.jpg" muted playsinline
-          preload="auto" class="w-full h-full object-cover bg-black"></video>
+          preload="metadata" class="w-full h-full object-cover bg-black"></video>
       </div>
 
       <!-- Minimal Mute/Unmute Toggle (visible only during videos) -->
@@ -1396,6 +1398,9 @@
 
       setLoading(true);
 
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 20000);
+
       try {
         const response = await fetch(GOOGLE_SCRIPT_URL, {
           method: 'POST',
@@ -1404,6 +1409,7 @@
           },
           body: JSON.stringify(payload),
           redirect: 'follow',
+          signal: controller.signal,
         });
 
         const result = await response.json();
@@ -1430,8 +1436,13 @@
         openModal(successModal);
       } catch (error) {
         console.error('Submit error:', error);
-        showAlert('เกิดข้อผิดพลาดในการส่งข้อมูล กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองกดยืนยันอีกครั้ง');
+        if (error && error.name === 'AbortError') {
+          showAlert('การเชื่อมต่อใช้เวลานานเกินกำหนด กรุณาลองกดยืนยันอีกครั้ง');
+        } else {
+          showAlert('เกิดข้อผิดพลาดในการส่งข้อมูล กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองกดยืนยันอีกครั้ง');
+        }
       } finally {
+        clearTimeout(timeoutId);
         setLoading(false);
       }
     });
